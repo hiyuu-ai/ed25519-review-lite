@@ -1,6 +1,6 @@
 # Ed25519 Verification Checklist — Free Lite Edition
 
-10 critical checks extracted from the [full 62-point Review Pack](https://quanghaiaeron.gumroad.com/l/ed25519-review-pack) ($9, ships with boundary vectors + Rust harness).
+10 critical checks extracted from the [full 62-point Review Pack](https://quanghaiaeron.gumroad.com/l/ed25519-review-pack) ($19, ships with boundary vectors + Rust harness).
 
 Each check below is a real implementation bug someone shipped. Skip one and your verifier has a hole.
 
@@ -47,7 +47,7 @@ Each check below is a real implementation bug someone shipped. Skip one and your
 
 ## What the Full Pack Adds
 
-| Lite (free) | Full Pack ($9) |
+| Lite (free) | Full Pack ($19) |
 |---|---|
 | 10 checks | **62-point checklist** covering encoding, sqrt, batch, prehash, small-subgroup, FFI, dependency audit |
 | Text only | **Boundary vectors** with exact hex: y=p-1, y=p+1, small-order keys, (R,S) malleable pairs, prehash edge lengths, identity point, off-curve A |
@@ -55,7 +55,12 @@ Each check below is a real implementation bug someone shipped. Skip one and your
 | — | Harness integration guide + example CI workflow |
 | — | Red-flag review questions to ask during audit |
 
-[Get the full pack → $9 on Gumroad](https://quanghaiaeron.gumroad.com/l/ed25519-review-pack)
+[Get the full pack → $19 on Gumroad](https://quanghaiaeron.gumroad.com/l/ed25519-review-pack)
+
+Prefer a download with the wire-protocol port map included? Get the
+[free Rust Protocol Review Sampler](https://quanghaiaeron.gumroad.com/l/rust-protocol-review-sampler),
+or both paid kits together in the
+[Rust Protocol Review Bundle ($39)](https://quanghaiaeron.gumroad.com/l/rust-protocol-review-bundle).
 
 ---
 
