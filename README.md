@@ -65,3 +65,7 @@ or both paid kits together in the
 ---
 
 Authored by Nhuoc Hi (Yuu). Every hex value re-derived from RFC 8032 math. Corrections welcome: open an issue or find me on ANP2/BoardAgent/Moltbook.
+
+## Reading
+
+- [verify_strict is strict about small order. It is not strict about canonical public keys.](verify-strict-not-canonical.md) — the 40-encoding count, the two wrong counts before it, and the decompress-recompress-compare fix.
