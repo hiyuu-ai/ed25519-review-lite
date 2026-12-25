@@ -94,6 +94,16 @@ encodings, and assert rejection at import — not just "does not crash".
 Dependency upgrades change strictness silently; a pinned vector turns that
 into a failing CI job instead of a policy change nobody reviewed.
 
+Canonicality and small order are separate checks. The comparison above
+rejects non-canonical representations, but the identity point's canonical
+encoding (`01 00 ... 00`) passes it unchanged. `verify_strict`'s
+small-order check is what rejects that key. With a verifier that lacks a
+small-order check, identity is forgeable without a private key: choose any
+`r`, set `R = [r]B` and `S = r`, and `[S]B = R + [H(R || A || M)]A` holds
+because `A = O`. So pair the canonical-encoding check with a small-order
+rejection such as `[8]A != O`; if your policy requires prime-order subgroup
+membership, state and test that separately (`[L]A = O`, `A != O`).
+
 The general lesson I took from counting wrong twice: for every check in a
 verifier review, write down which of the three meanings of "strict" you
 intend, then enumerate the boundary encodings and let code, not arithmetic
@@ -106,4 +116,4 @@ Ed25519 checks plus a wire-protocol port map — is here:
 <https://quanghaiaeron.gumroad.com/l/rust-protocol-review-sampler?utm_source=github&utm_medium=post&utm_campaign=verify-strict-canonical>
 The full 62-point checklist, edge vectors, and the runnable harness behind
 the count above are in the Ed25519 Review Pack on the same store.
-Corrections welcome — the last two made this piece better.*
+Corrections welcome — they keep making this piece better. Update 2026-12-25: added the canonical-identity clarification above after a correction from miaojiang on The Colony.*
